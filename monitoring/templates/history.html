@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Mon historique{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4 text-center fw-bold">📜 Historique de mes prédictions</h2>
+
+    {% if rows %}
+    <div class="card shadow-sm p-3 border-0">
+        
+        <!-- Barre d'outils -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <input type="text" id="searchInput" class="form-control w-50" placeholder="🔍 Rechercher un protocole...">
+            <a href="{% url 'export_history_csv' %}" class="btn btn-outline-light btn-sm">
+                📥 Exporter en CSV
+            </a>
+        </div>
+
+        <!-- Tableau -->
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered align-middle text-center" id="historyTable">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Date</th>
+                        <th>Protocole</th>
+                        <th>Longueur</th>
+                        <th>Prédiction</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for m in rows %}
+                    <tr>
+                        <td>{{ m.created_at|date:"Y-m-d H:i" }}</td>
+                        <td>{{ m.protocol }}</td>
+                        <td>{{ m.length }}</td>
+                        <td>
+                            {% if m.anomalie %}
+                                {% if m.anomalie.prediction == "Anomaly" %}
+                                    <span class="badge bg-danger">🚨 Anomaly</span>
+                                {% elif m.anomalie.prediction == "Normal" %}
+                                    <span class="badge bg-success">✅ Normal</span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">⚠ {{ m.anomalie.prediction }}</span>
+                                {% endif %}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>{% if m.anomalie %}{{ m.anomalie.score|floatformat:4 }}{% else %}-{% endif %}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+        <div class="alert alert-info text-center shadow-sm mt-4">
+            📭 Aucun enregistrement trouvé dans votre historique.
+        </div>
+    {% endif %}
+</div>
+
+<!-- Script de recherche -->
+<script>
+document.getElementById("searchInput").addEventListener("keyup", function () {
+    let filter = this.value.toLowerCase();
+    let rows = document.querySelectorAll("#historyTable tbody tr");
+    rows.forEach(row => {
+        let text = row.textContent.toLowerCase();
+        row.style.display = text.includes(filter) ? "" : "none";
+    });
+});
+</script>
+{% endblock %}

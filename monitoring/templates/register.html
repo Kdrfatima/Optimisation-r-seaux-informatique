@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Créer un compte{% endblock %}
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="col-md-5">
+        <div class="card p-4 shadow-lg border-0" style="background: rgba(30,40,60,0.95);">
+            <h3 class="text-center mb-4 fw-bold" style="color:#00c6ff;">Créer un compte</h3>
+            {% if form.errors %}
+            <div class="alert alert-danger">
+                {{ form.errors }}
+            </div>
+            {% endif %}
+            <form method="post" autocomplete="off">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" style="color:#fff;">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                    <div class="form-text text-light small">{{ field.help_text }}</div>
+                    {% endif %}
+                    {% for error in field.errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+                <button class="btn w-100 fw-bold" style="background:#00c6ff; color:#fff;">Créer le compte</button>
+            </form>
+        </div>
+    </div>
+</div>
+<style>
+    body {
+        background: linear-gradient(to right, #141E30, #243B55);
+        min-height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .card {
+        border-radius: 18px;
+    }
+
+    .form-control,
+    .form-label {
+        background: transparent;
+        color: #fff !important;
+    }
+
+    .form-control:focus {
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        border-color: #00c6ff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 198, 255, .15);
+    }
+
+    .btn:focus,
+    .btn:hover {
+        background: #0072ff !important;
+        color: #fff !important;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Résultat Prédiction{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 90vh;">
+    <div class="card">
+        <!-- Section Résultat -->
+        <div class="result-section">
+            <h2>📊 Résultat de la Prédiction</h2>
+            {% if prediction == "Anomaly" %}
+            <div class="prediction anomaly">🚨 {{ prediction }}</div>
+            {% elif prediction == "Normal" %}
+            <div class="prediction normal">✅ {{ prediction }}</div>
+            {% else %}
+            <div class="prediction text-warning">⚠️ {{ prediction }}</div>
+            {% endif %}
+            <div class="score">Score : {{ score }}</div>
+        </div>
+
+        <!-- Section Détails -->
+        <div class="details-section">
+            <h4>📌 Informations Techniques</h4>
+            <p><strong>📏 Longueur du paquet :</strong> {{ length }}</p>
+            <p><strong>🔌 Protocole :</strong> {{ protocol }}</p>
+            <p><strong>🕒 Date et heure :</strong> {{ timestamp }}</p>
+        </div>
+
+        <!-- Bouton retour -->
+        <a href="{% url 'predict_anomaly' %}" class="btn btn-custom">🔄 Faire une autre prédiction</a>
+    </div>
+</div>
+<style>
+    body {
+        background: linear-gradient(to right, #141e30, #243b55);
+        min-height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 30px;
+        color: white;
+        width: 100%;
+        max-width: 700px;
+        box-shadow: 0px 0px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .result-section {
+        text-align: center;
+        padding: 20px;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .prediction {
+        font-size: 2.5rem;
+        font-weight: bold;
+    }
+
+    .anomaly {
+        color: #ff4d4d;
+    }
+
+    .normal {
+        color: #4dff88;
+    }
+
+    .score {
+        font-size: 1.3rem;
+        margin-top: 5px;
+        color: #ccc;
+    }
+
+    .details-section {
+        margin-top: 20px;
+    }
+
+    .details-section h4 {
+        border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 5px;
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+    }
+
+    .details-section p {
+        margin: 5px 0;
+        font-size: 1rem;
+    }
+
+    .btn-custom {
+        margin-top: 20px;
+        background: #00c6ff;
+        border: none;
+        font-weight: bold;
+        width: 100%;
+    }
+
+    .btn-custom:hover {
+        background: #0072ff;
+    }
+</style>
+{% endblock %}

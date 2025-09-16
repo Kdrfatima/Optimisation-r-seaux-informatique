@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Gestion utilisateurs{% endblock %}
+{% block content %}
+<h3 class="mb-3">Utilisateurs</h3>
+<div class="card p-3">
+    <table class="table table-dark table-striped align-middle mb-0">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Groupes</th>
+                <th>Pred.</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td>{{ u.username }}{% if u.is_superuser %} <span class="badge bg-info">superuser</span>{% endif %}</td>
+                <td>{{ u.email }}</td>
+                <td>{% for g in u.groups.all %}<span class="badge bg-secondary">{{ g.name }}</span> {% empty %}-{%
+                    endfor %}</td>
+                <td>{{ u.predictions }}</td>
+                <td class="d-flex gap-2">
+                    <a class="btn btn-sm btn-outline-light" href="{% url 'user_set_group' u.id %}">Groupe</a>
+                    {% if not u.is_superuser %}
+                    <a class="btn btn-sm btn-outline-danger" href="{% url 'user_delete' u.id %}">Supprimer</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <td colspan="5" class="text-center">Aucun utilisateur.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
